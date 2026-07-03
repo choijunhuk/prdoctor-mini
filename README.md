@@ -29,7 +29,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 export ANTHROPIC_MODEL=claude-sonnet-4-6   # 생략 시 기본값
 ```
 
-## 실험 절차 (학술지 4장용)
+## 실험 절차
 
 ```bash
 # 0. 정적 분석기 단독 확인 (API 키 불필요)
@@ -43,7 +43,7 @@ python experiment.py samples/buggy_auth.py --runs 10 --temperature 0.0
 # 2. 오탐(환각) 측정: 정상 코드에 대한 지적 건수
 python experiment.py samples/clean_auth.py --runs 10 --clean
 
-# 3. 결합 리뷰 데모 (6장 스크린샷용)
+# 3. 결합 리뷰 데모
 python prdoctor.py samples/buggy_auth.py
 
 # 4. 표 2 재현: 계획 외 발견의 실행 간 변동 집계
