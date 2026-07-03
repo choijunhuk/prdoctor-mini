@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-4-6",
+  "runs": 10,
+  "temperature": 1.0,
+  "file": "samples/clean_auth.py",
+  "mode": "clean",
+  "static_analyzer_deterministic": true,
+  "static_findings_count": 0,
+  "llm_findings_per_run": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "llm_findings_mean": 0,
+  "json_parse_errors": 0,
+  "raw_llm_findings_per_run": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

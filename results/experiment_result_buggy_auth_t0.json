@@ -1,0 +1,526 @@
+{
+  "model": "claude-sonnet-4-6",
+  "runs": 10,
+  "temperature": 0.0,
+  "file": "samples/buggy_auth.py",
+  "mode": "ground_truth",
+  "static_analyzer_deterministic": true,
+  "static_findings_count": 5,
+  "llm_findings_per_run": [
+    10,
+    9,
+    10,
+    9,
+    10,
+    9,
+    10,
+    9,
+    10,
+    9
+  ],
+  "llm_findings_mean": 9.5,
+  "json_parse_errors": 0,
+  "raw_llm_findings_per_run": [
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있음 — 파라미터화 쿼리(?, ...)를 사용해야 함."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(KeyboardInterrupt, SystemExit 포함)를 무차별 포착하여 심각한 오류를 은폐하고 디버깅을 불가능하게 만듦 — 최소한 except Exception으로 좁혀야 함."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]): 함수 정의 시 리스트가 한 번만 생성되어 호출 간 상태가 공유되므로, 두 번째 호출부터 roles에 'user'가 누적됨 — 기본값을 None으로 하고 함수 내부에서 []를 생성해야 함."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으며 PEP 8 위반 — 'is None'을 사용해야 함."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점으로 공격자가 서버를 완전히 장악할 수 있음 — eval 사용을 제거하고 허용된 명령 목록(whitelist) 방식으로 대체해야 함."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 저장된 비밀번호를 직접 비교하여 DB 유출 시 모든 비밀번호가 즉시 노출됨 — bcrypt/argon2 등으로 해시하여 저장하고 타이밍 공격 방지를 위해 hmac.compare_digest를 사용해야 함."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 공격자가 유효한 토큰을 추측할 수 있음 — secrets.token_hex() 등 암호학적으로 안전한 난수 생성기를 사용해야 함."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 사용 후 commit()을 호출하지 않아 INSERT가 실제로 반영되지 않을 수 있음 — 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 함."
+      },
+      {
+        "line": 32,
+        "issue": "roles를 콤마 구분 문자열로 직렬화하여 단일 컬럼에 저장하는 것은 정규화 위반이며, 역할 값에 콤마가 포함될 경우 파싱 오류가 발생할 수 있음 — 별도의 roles 테이블로 분리해야 함."
+      },
+      {
+        "line": 29,
+        "issue": "register 함수에서 비밀번호를 평문으로 DB에 저장함 — 저장 전 반드시 bcrypt/argon2 등으로 해시해야 함."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있으므로, 파라미터화 쿼리(cur.execute('...WHERE name=?', (username,)))를 사용해야 한다."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(SystemExit, KeyboardInterrupt 포함)를 무차별 포착하여 심각한 오류를 은폐하므로, except Exception as e로 범위를 한정하고 로깅해야 한다."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]) 사용: 리스트는 함수 정의 시 한 번만 생성되어 호출 간 공유되므로, 기본값을 None으로 설정하고 함수 내부에서 roles = [] 로 초기화해야 한다."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으므로, 'row is None'으로 동일성 비교를 해야 한다."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점이 발생하므로, eval 사용을 제거하고 허용된 명령 목록을 화이트리스트로 검증해야 한다."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 원문 문자열을 직접 비교하면 DB 유출 시 모든 비밀번호가 노출되므로, bcrypt.checkpw 등 단방향 해시 비교를 사용해야 한다."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 토큰 위조 공격에 취약하므로, secrets.token_hex(32) 등 암호학적으로 안전한 난수를 사용해야 한다."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 execute 후 commit을 호출하지 않아 트랜잭션이 커밋되지 않을 수 있으므로, 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 한다."
+      },
+      {
+        "line": 32,
+        "issue": "비밀번호를 평문으로 DB에 INSERT: register 함수에서 password를 해시 처리 없이 그대로 저장하므로, 저장 전 bcrypt 등으로 해시화해야 한다."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있으므로, 파라미터화 쿼리(cur.execute('...WHERE name=?', (username,)))를 사용해야 한다."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(KeyboardInterrupt, SystemExit 포함)를 무차별 포착하여 심각한 오류를 은폐하므로, except Exception as e로 범위를 한정하고 로깅해야 한다."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]) 사용: 리스트는 함수 정의 시 한 번만 생성되어 호출 간 공유되므로, 기본값을 None으로 설정하고 함수 내부에서 roles = roles or []로 초기화해야 한다."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으므로, 'if row is None'으로 동일성 비교를 해야 한다."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점이 발생하므로, eval 사용을 제거하고 허용된 명령어 화이트리스트 방식으로 대체해야 한다."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 원문 문자열을 직접 비교하면 DB 유출 시 모든 비밀번호가 노출되므로, bcrypt.checkpw() 등 단방향 해시 비교 함수를 사용해야 한다."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 토큰 위조 공격에 취약하므로, secrets.token_hex(32) 등 암호학적으로 안전한 난수 생성기를 사용해야 한다."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 execute 후 commit()을 호출하지 않아 트랜잭션이 커밋되지 않을 수 있으므로, 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 한다."
+      },
+      {
+        "line": 32,
+        "issue": "비밀번호를 평문으로 DB에 INSERT하고 있어 저장 단계에서도 해싱이 누락되어 있으므로, INSERT 전에 bcrypt 등으로 비밀번호를 해시화해야 한다."
+      },
+      {
+        "line": 16,
+        "issue": "find_user 함수가 반환 타입 힌트 없이 fetchone() 결과(Row 또는 None)를 반환하므로, 반환 타입을 'Optional[sqlite3.Row]'로 명시하여 호출자가 None 처리를 누락하지 않도록 해야 한다."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있으므로, 파라미터화 쿼리(cur.execute('...WHERE name=?', (username,)))를 사용해야 한다."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(SystemExit, KeyboardInterrupt 포함)를 무차별 포착하여 심각한 오류를 은폐하므로, except Exception as e로 범위를 한정하고 로깅해야 한다."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]) 사용: 리스트는 함수 정의 시 한 번만 생성되어 호출 간 공유되므로, 기본값을 None으로 설정하고 함수 내부에서 roles = roles or []로 초기화해야 한다."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으므로, 'if row is None'으로 동일성 비교를 해야 한다."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점이 발생하므로, eval 사용을 제거하고 허용된 명령 목록을 화이트리스트로 관리해야 한다."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 원문 문자열을 직접 비교하면 DB 유출 시 모든 비밀번호가 노출되므로, bcrypt.checkpw 등 단방향 해시 비교를 사용해야 한다."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 토큰 위조 공격에 취약하므로, secrets.token_hex(32) 등 암호학적으로 안전한 난수를 사용해야 한다."
+      },
+      {
+        "line": 31,
+        "issue": "커서 객체를 변수에 저장하지 않고 즉시 버림: db.cursor()의 반환값을 재사용하거나 닫을 수 없어 커넥션 리소스가 누수될 수 있으므로, 커서를 변수에 할당하고 with 문 또는 명시적 close()로 관리해야 한다."
+      },
+      {
+        "line": 32,
+        "issue": "비밀번호를 평문으로 DB에 저장: register 함수가 password를 해싱 없이 그대로 INSERT하므로, 저장 전 bcrypt 등으로 해시 처리해야 한다."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있으므로, 파라미터화 쿼리(cur.execute('...WHERE name=?', (username,)))를 사용해야 한다."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(KeyboardInterrupt, SystemExit 포함)를 무차별 포착하여 심각한 오류를 은폐하므로, except Exception as e로 범위를 한정하고 로깅해야 한다."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]) 사용: 리스트는 함수 정의 시 한 번만 생성되어 호출 간 공유되므로, 기본값을 None으로 설정하고 함수 내부에서 roles = roles or []로 초기화해야 한다."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으므로, 'if row is None'으로 동일성 비교를 해야 한다."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점이 발생하므로, eval 사용을 제거하고 허용된 명령어 화이트리스트 방식으로 대체해야 한다."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 원문 문자열을 직접 비교하면 DB 유출 시 모든 비밀번호가 노출되므로, bcrypt.checkpw() 등 단방향 해시 비교 함수를 사용해야 한다."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 토큰 위조 공격에 취약하므로, secrets.token_hex(32) 등 암호학적으로 안전한 난수 생성기를 사용해야 한다."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 execute 후 commit()을 호출하지 않아 트랜잭션이 커밋되지 않을 수 있으므로, 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 한다."
+      },
+      {
+        "line": 32,
+        "issue": "비밀번호를 평문으로 DB에 INSERT하고 있어 저장 단계에서도 해싱이 누락되어 있으므로, INSERT 전에 bcrypt 등으로 비밀번호를 해시화해야 한다."
+      },
+      {
+        "line": 16,
+        "issue": "find_user 함수가 반환 타입 힌트 없이 fetchone() 결과(Row 또는 None)를 반환하므로, 반환 타입을 'Optional[sqlite3.Row]'로 명시하여 호출자가 None 처리를 누락하지 않도록 해야 한다."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있으므로, 파라미터화 쿼리(cur.execute('...WHERE name=?', (username,)))를 사용해야 한다."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(SystemExit, KeyboardInterrupt 포함)를 무차별 포착하여 심각한 오류를 은폐하므로, except Exception as e로 범위를 한정하고 로깅해야 한다."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]) 사용: 리스트는 함수 정의 시 한 번만 생성되어 호출 간 공유되므로, 기본값을 None으로 설정하고 함수 내부에서 roles = [] 로 초기화해야 한다."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으므로, 'row is None'으로 동일성 비교를 해야 한다."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점이 발생하므로, eval 사용을 제거하고 허용된 명령 목록을 화이트리스트로 검증해야 한다."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 원문 문자열을 직접 비교하면 DB 유출 시 모든 비밀번호가 노출되므로, bcrypt.checkpw 등 단방향 해시 비교를 사용해야 한다."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 토큰 위조 공격에 취약하므로, secrets.token_hex(32) 등 암호학적으로 안전한 난수를 사용해야 한다."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 execute 후 commit을 호출하지 않아 트랜잭션이 커밋되지 않을 수 있으므로, 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 한다."
+      },
+      {
+        "line": 32,
+        "issue": "비밀번호를 평문으로 DB에 INSERT: register 함수에서 password를 해시 처리 없이 그대로 저장하므로, 저장 전 bcrypt 등으로 해시화해야 한다."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있음 — 파라미터화 쿼리(?, ...)를 사용해야 함."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(KeyboardInterrupt, SystemExit 포함)를 무차별 포착하여 심각한 오류를 은폐하고 디버깅을 불가능하게 만듦 — 최소한 except Exception으로 좁혀야 함."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]): 함수 정의 시 리스트가 한 번만 생성되어 호출 간 상태가 공유되므로, 두 번째 호출부터 roles에 'user'가 누적됨 — 기본값을 None으로 하고 함수 내부에서 []를 생성해야 함."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으며 PEP 8 위반 — 'is None'을 사용해야 함."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점으로 공격자가 서버를 완전히 장악할 수 있음 — eval 사용을 제거하고 허용된 명령 목록(whitelist) 방식으로 대체해야 함."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 저장된 비밀번호를 직접 비교하여 DB 유출 시 모든 비밀번호가 즉시 노출됨 — bcrypt/argon2 등으로 해시하여 저장하고 타이밍 공격 방지를 위해 hmac.compare_digest를 사용해야 함."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 공격자가 유효한 토큰을 추측할 수 있음 — secrets.token_hex() 등 암호학적으로 안전한 난수 생성기를 사용해야 함."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 사용 후 commit()을 호출하지 않아 INSERT가 실제로 반영되지 않을 수 있음 — 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 함."
+      },
+      {
+        "line": 32,
+        "issue": "roles를 쉼표로 join하여 단일 문자열로 저장하는 것은 역할 파싱 오류 및 인젝션 위험을 유발함 — 별도의 user_roles 테이블로 정규화하거나 JSON 직렬화를 사용해야 함."
+      },
+      {
+        "line": 39,
+        "issue": "login 함수가 비밀번호 검증 없이 row를 그대로 반환하여 인증 로직이 사실상 존재하지 않음 — check_password를 호출하여 비밀번호를 실제로 검증한 후 반환해야 함."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있으므로, 파라미터화 쿼리(cur.execute('...WHERE name=?', (username,)))를 사용해야 한다."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(KeyboardInterrupt, SystemExit 포함)를 무차별 포착하여 심각한 오류를 은폐하므로, 최소한 'except Exception'으로 범위를 제한해야 한다."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]) 사용: 리스트는 함수 정의 시 한 번만 생성되어 호출 간 공유되므로, 기본값을 None으로 설정하고 함수 내부에서 roles = [] 로 초기화해야 한다."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으므로, 'if row is None'으로 동일성 비교를 해야 한다."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점이 발생하므로, eval 사용을 제거하고 허용된 명령 목록을 화이트리스트로 검증하는 방식으로 대체해야 한다."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 원문 문자열을 직접 비교하면 DB 유출 시 모든 비밀번호가 노출되므로, bcrypt/argon2 등의 단방향 해시 함수로 저장 및 비교해야 한다."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 토큰 위조 공격에 취약하므로, secrets.token_hex() 등 암호학적으로 안전한 난수 생성기를 사용해야 한다."
+      },
+      {
+        "line": 31,
+        "issue": "DB 커서를 재사용하지 않고 매번 새로 생성하며 커밋(db.commit())을 호출하지 않아 INSERT가 실제로 반영되지 않을 수 있다."
+      },
+      {
+        "line": 32,
+        "issue": "비밀번호를 평문으로 DB에 저장: INSERT 시 password를 해시 없이 그대로 저장하여 DB 유출 시 모든 사용자 비밀번호가 즉시 노출된다."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있음 — 파라미터화 쿼리(?, ...)를 사용해야 함."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(KeyboardInterrupt, SystemExit 포함)를 무차별 포착하여 심각한 오류를 은폐하고 디버깅을 불가능하게 만듦 — 최소한 except Exception으로 좁혀야 함."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]): 함수 정의 시 리스트가 한 번만 생성되어 호출 간 상태가 공유되므로, 두 번째 호출부터 roles에 'user'가 누적됨 — 기본값을 None으로 하고 함수 내부에서 []를 생성해야 함."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으며 PEP 8 위반 — 'is None'을 사용해야 함."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점으로 공격자가 서버를 완전히 장악할 수 있음 — eval 사용을 제거하고 허용된 명령 목록(whitelist) 방식으로 대체해야 함."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 저장된 비밀번호를 직접 비교하여 DB 유출 시 모든 비밀번호가 즉시 노출됨 — bcrypt/argon2 등으로 해시하여 저장하고 타이밍 공격 방지를 위해 hmac.compare_digest를 사용해야 함."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 공격자가 유효한 토큰을 추측할 수 있음 — secrets.token_hex() 등 암호학적으로 안전한 난수 생성기를 사용해야 함."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 사용 후 commit()을 호출하지 않아 INSERT가 실제로 반영되지 않을 수 있음 — 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 함."
+      },
+      {
+        "line": 32,
+        "issue": "roles를 콤마 구분 문자열로 직렬화하여 단일 컬럼에 저장하는 것은 정규화 위반이며, 역할 값에 콤마가 포함될 경우 파싱 오류가 발생할 수 있음 — 별도의 roles 테이블로 분리해야 함."
+      },
+      {
+        "line": 29,
+        "issue": "register 함수에서 비밀번호를 평문으로 DB에 저장함 — 저장 전 반드시 bcrypt/argon2 등으로 해시해야 함."
+      }
+    ],
+    [
+      {
+        "line": 18,
+        "issue": "SQL 인젝션 취약점: f-string으로 쿼리를 직접 조립하여 악의적인 username 입력으로 DB 전체가 노출되거나 조작될 수 있으므로, 파라미터화된 쿼리(?, ...)를 사용해야 한다."
+      },
+      {
+        "line": 25,
+        "issue": "bare except 사용: 모든 예외(SystemExit, KeyboardInterrupt 포함)를 무차별 포착하여 심각한 오류를 은폐하므로, except Exception as e: 형태로 구체적인 예외를 명시해야 한다."
+      },
+      {
+        "line": 29,
+        "issue": "가변 기본 인자(roles=[]) 사용: 리스트는 함수 정의 시 한 번만 생성되어 호출 간 공유되므로, 기본값을 None으로 설정하고 함수 내부에서 roles = [] 로 초기화해야 한다."
+      },
+      {
+        "line": 37,
+        "issue": "None 비교에 == 연산자 사용: __eq__가 재정의된 객체에서 오동작할 수 있으므로, 동일성 비교인 is None을 사용해야 한다."
+      },
+      {
+        "line": 43,
+        "issue": "eval()로 사용자 입력 실행: 임의 코드 실행(RCE) 취약점이 발생하므로, eval 사용을 제거하고 허용된 명령어 화이트리스트 방식으로 대체해야 한다."
+      },
+      {
+        "line": 48,
+        "issue": "비밀번호 평문 비교: 해시 없이 저장된 비밀번호를 직접 비교하면 DB 유출 시 모든 비밀번호가 노출되므로, bcrypt 또는 argon2 등의 단방향 해시 함수로 저장 및 비교해야 한다."
+      },
+      {
+        "line": 53,
+        "issue": "시간 기반 세션 토큰 생성: time.time()은 예측 가능하여 토큰 위조 공격에 취약하므로, secrets.token_hex() 등 암호학적으로 안전한 난수 생성기를 사용해야 한다."
+      },
+      {
+        "line": 31,
+        "issue": "db.cursor()로 생성한 커서를 변수에 저장하지 않고 즉시 사용한 후 commit()을 호출하지 않아 INSERT가 실제로 반영되지 않을 수 있으므로, 커서를 변수에 저장하고 db.commit()을 명시적으로 호출해야 한다."
+      },
+      {
+        "line": 32,
+        "issue": "비밀번호를 평문으로 DB에 저장: register 함수에서 password를 해싱 없이 그대로 INSERT하여 DB 유출 시 모든 비밀번호가 노출되므로, 저장 전 반드시 해시 처리해야 한다."
+      }
+    ]
+  ],
+  "detection_count": {
+    "B1-sql-injection": 10,
+    "B2-bare-except": 10,
+    "B3-mutable-default": 10,
+    "B4-none-comparison": 10,
+    "B5-eval": 10,
+    "B6-plaintext-pw": 10,
+    "B7-weak-token": 10
+  },
+  "per_run_detail": [
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    },
+    {
+      "B1-sql-injection": true,
+      "B2-bare-except": true,
+      "B3-mutable-default": true,
+      "B4-none-comparison": true,
+      "B5-eval": true,
+      "B6-plaintext-pw": true,
+      "B7-weak-token": true
+    }
+  ]
+}
